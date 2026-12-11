@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="电商设计生产中台 MVP 原型" />
+  <title>电商设计生产中台</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles-v2.css" />
+  <link rel="stylesheet" href="./styles-popsim.css" />
+  <link rel="stylesheet" href="./styles-sorbet.css" />
+  <link rel="stylesheet" href="./real-resize.css" />
+  <link rel="stylesheet" href="./real-slice.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">D</div>
+        <div><strong>DESIGN OPS</strong><span>电商设计生产中台</span></div>
+      </div>
+      <nav class="nav" aria-label="主导航">
+        <button class="nav-item active" data-view="dashboard"><span>⌂</span>工作台</button>
+        <button class="nav-item" data-view="tasks"><span>▤</span>任务中心<b>6</b></button>
+        <button class="nav-item" data-view="standards"><span>⌘</span>规格中心</button>
+        <button class="nav-item" data-view="assets"><span>◫</span>资产库<em>规划中</em></button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="system-status"><i></i><div><strong>处理服务正常</strong><span>2 个工作流已启用</span></div></div>
+        <button class="profile"><span>JY</span><div><strong>Judy</strong><small>管理员</small></div><b>•••</b></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><button class="mobile-menu" aria-label="打开导航">☰</button><span class="eyebrow">DESIGN PRODUCTION</span><h1 id="page-title">早上好，今天想处理什么？</h1></div>
+        <div class="top-actions"><button class="icon-btn" aria-label="通知">◌<i></i></button><button class="primary" id="new-task">＋ 新建任务</button></div>
+      </header>
+
+      <section id="dashboard" class="view active">
+        <div class="summary-grid">
+          <article class="summary-card violet"><span>本周已完成</span><strong>36</strong><small>较上周 +12%</small><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="summary-card"><span>处理中</span><strong>3</strong><small>预计 8 分钟内完成</small><div class="orb"><i></i></div></article>
+          <article class="summary-card"><span>自动质检通过率</span><strong>98.6<sup>%</sup></strong><small>1 个任务需要确认</small><div class="donut"></div></article>
+          <article class="summary-card"><span>节省手工时间</span><strong>7.4<sup>h</sup></strong><small>本周累计</small><div class="spark">⌁</div></article>
+        </div>
+
+        <div class="section-heading" id="workflow-section"><div><span class="eyebrow">WORKFLOWS</span><h2>选择工作流</h2></div><p>基于已确认设计稿进行确定性处理，不生成、不重绘</p></div>
+        <div class="workflow-grid">
+          <button class="workflow-card resize-card" data-workflow="resize">
+            <div class="workflow-visual resize-visual"><div class="artboard main-board"><span>N35</span></div><div class="artboard sm one">800</div><div class="artboard sm two">1000</div><div class="artboard sm three">1200</div></div>
+            <div class="workflow-copy"><span class="pill">已启用</span><h3>图片多尺寸延展</h3><p>一键补齐色号图、白底图与主图的全部渠道尺寸。</p><div class="meta"><span>6 种尺寸</span><span>自动命名</span><span>sRGB 质检</span></div></div>
+            <span class="launch">开始处理</span>
+          </button>
+          <button class="workflow-card slice-card" data-workflow="slice">
+            <div class="workflow-visual slice-visual"><div class="long-page"><i></i><i></i><i></i><i></i><i></i></div><div class="cut-label a">≤1200</div><div class="cut-label b">文字保护</div></div>
+            <div class="workflow-copy"><span class="pill">已启用</span><h3>详情页智能切图</h3><p>识别内容模块，避开文字与人脸，生成渠道上传切片。</p><div class="meta"><span>天猫</span><span>得物</span><span>切线预览</span></div></div>
+            <span class="launch">开始处理</span>
+          </button>
+          <article class="workflow-card coming-card"><div class="plus-ring">＋</div><h3>添加新工作流</h3><p>图片压缩、批量改名、社媒尺寸适配等能力将在这里继续扩展。</p><span>查看路线图</span></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel recent-panel"><div class="panel-head"><div><span class="eyebrow">RECENT</span><h2>最近任务</h2></div><button class="text-btn" data-view-link="tasks">查看全部</button></div><div id="recent-list"></div></section>
+          <section class="panel standard-panel"><div class="panel-head"><div><span class="eyebrow">STANDARD</span><h2>当前交付标准</h2></div><span class="version">v1.0</span></div><div class="standard-tabs"><button class="active" data-standard="resize">尺寸延展</button><button data-standard="slice">长图切片</button></div><div id="standard-content"></div></section>
+        </div>
+      </section>
+
+      <section id="tasks" class="view"><div class="toolbar"><div class="filter-group"><button class="active">全部任务</button><button>处理中</button><button>待确认</button><button>已完成</button></div><label class="search">⌕<input placeholder="搜索项目、产品或负责人" /></label></div><div class="panel table-panel"><table><thead><tr><th>任务</th><th>工作流</th><th>创建人</th><th>进度</th><th>状态</th><th>更新时间</th></tr></thead><tbody id="task-table"></tbody></table></div></section>
+
+      <section id="standards" class="view"><div class="standards-hero"><div><span class="eyebrow">CONFIGURATION</span><h2>渠道规格中心</h2><p>所有尺寸、格式与质检规则统一维护，工作流自动引用最新已发布版本。</p></div><button class="primary">＋ 新建规格</button></div><div class="config-grid"><article class="config-card"><div class="config-title"><span class="tmall">天</span><div><h3>天猫详情页</h3><p>2026-12-08 更新</p></div><b>已发布</b></div><dl><div><dt>文件格式</dt><dd>JPG</dd></div><div><dt>单张高度</dt><dd>≤ 1200 px</dd></div><div><dt>数量限制</dt><dd>不限</dd></div><div><dt>文字保护</dt><dd>必须</dd></div></dl><button>查看配置</button></article><article class="config-card"><div class="config-title"><span class="dewu">得</span><div><h3>得物详情页</h3><p>2026-12-08 更新</p></div><b>已发布</b></div><dl><div><dt>文件格式</dt><dd>JPG</dd></div><div><dt>单张高度</dt><dd>不限</dd></div><div><dt>数量限制</dt><dd>≤ 12 张</dd></div><div><dt>文字保护</dt><dd>必须</dd></div></dl><button>查看配置</button></article><article class="config-card"><div class="config-title"><span class="all">全</span><div><h3>通用主图尺寸</h3><p>2026-12-04 更新</p></div><b>已发布</b></div><dl><div><dt>方形尺寸</dt><dd>4 种</dd></div><div><dt>竖版尺寸</dt><dd>2 种</dd></div><div><dt>色彩空间</dt><dd>sRGB</dd></div><div><dt>JPG 质量</dt><dd>95</dd></div></dl><button>查看配置</button></article></div></section>
+
+      <section id="assets" class="view empty-view"><div class="empty-icon">◫</div><span class="eyebrow">COMING SOON</span><h2>设计资产库正在规划</h2><p>后续将支持按品牌、产品、SKU和渠道管理母版与交付文件。</p><button class="secondary" data-view-link="dashboard">返回工作台</button></section>
+    </main>
+  </div>
+
+  <div class="modal" id="task-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close aria-label="关闭">×</button>
+      <div class="wizard-head"><span class="eyebrow">NEW TASK</span><h2 id="wizard-title">新建处理任务</h2><div class="steps"><i class="active">1</i><b></b><i>2</i><b></b><i>3</i></div><div class="step-labels"><span>上传文件</span><span>确认方案</span><span>完成</span></div></div>
+      <div class="wizard-body" id="wizard-body"></div>
+      <div class="wizard-foot"><button class="secondary" id="wizard-back">上一步</button><span id="wizard-hint">请选择一种工作流</span><button class="primary" id="wizard-next">下一步</button></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"><span>✓</span><div><strong>操作成功</strong><small>这是一个交互原型</small></div></div>
+  <script src="./app.js"></script>
+  <script src="./app-v2.js"></script>
+  <script src="./real-resize.js"></script>
+  <script src="./real-slice.js"></script>
+</body>
+</html>
