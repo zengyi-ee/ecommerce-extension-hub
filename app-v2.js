@@ -59,7 +59,7 @@ function uploadMarkup(){
   const files=workflow==='resize'?resizeFiles:'<div class="file-item">▥ 妆前乳pdp预览.png · 790 × 8425 px <i>✓</i></div>';
   const uploadTitle=workflow==='resize'?(loaded?'产品总文件夹已识别':'拖入一个产品总文件夹'):(loaded?'演示文件已载入':'拖拽文件到这里');
   const uploadTip=workflow==='resize'?'推荐包含“主图 / 色号图 / 白底图”子文件夹；也兼容 ZIP 或多个独立文件夹':'支持完整详情页 PNG 或 JPG';
-  const folderHint=workflow==='resize'?'<div class="folder-hint"><b>最省事的整理方式</b><span>产品名称 / 主图、色号图、白底图</span><small>文件夹名称不完全一致也没关系，系统会结合尺寸和图片特征自动归类；不确定项会在下一步请成员确认。</small></div>':'';
+  const folderHint=workflow==='resize'?'<div class="folder-hint"><b>按文件夹路径保留结构</b><span>产品名称 / 主图、色号图、白底图</span><small>系统只根据图片所在的父文件夹归类，不会因文件名中出现“主图 / 色号图 / 白底图”而改动树枝；无明确类别文件夹时会停止处理。</small></div>':'';
   return resizeTypePicker()+channelPicker()+'<div class="upload-zone '+(loaded?'drag':'')+'" id="upload-zone"><div><div class="upload-icon">⇧</div><h3>'+uploadTitle+'</h3><p>'+uploadTip+'</p><button class="demo-load" id="demo-load">'+(loaded?'重新载入':'载入演示文件')+'</button><input type="file" id="file-input" hidden multiple></div></div>'+folderHint+(loaded?'<div class="file-list detected-list">'+files+'</div>':'');
 }
 
